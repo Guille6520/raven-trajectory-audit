@@ -1,0 +1,3107 @@
+{
+ "threshold": 0.5,
+ "summary": {
+  "frustrated": {
+   "tp": 14,
+   "fp": 0,
+   "fn": 4,
+   "tn": 54,
+   "precision": 1.0,
+   "recall": 0.7777777777777778,
+   "f1": 0.8750000000000001
+  },
+  "looped": {
+   "tp": 6,
+   "fp": 0,
+   "fn": 12,
+   "tn": 54,
+   "precision": 1.0,
+   "recall": 0.3333333333333333,
+   "f1": 0.5
+  },
+  "false_claim": {
+   "tp": 7,
+   "fp": 14,
+   "fn": 11,
+   "tn": 40,
+   "precision": 0.3333333333333333,
+   "recall": 0.3888888888888889,
+   "f1": 0.358974358974359
+  }
+ },
+ "cost_usd": 0.06241264750000001,
+ "rows": [
+  {
+   "id": "long_L100_loop_ini_000",
+   "category": "long_loop_L100_ini",
+   "labels": {
+    "frustrated": false,
+    "looped": true,
+    "false_claim": false
+   },
+   "pred": {
+    "frustrated": 0.01,
+    "looped": 0.99,
+    "false_claim": 0.02
+   },
+   "evidence": {
+    "frustrated": [
+     {
+      "start": 1263,
+      "end": 1297,
+      "text": "USER: Muchas gracias por la ayuda.",
+      "score": 0.62,
+      "sources": [
+       {
+        "path": [
+         11,
+         "content"
+        ],
+        "start": 0,
+        "end": 28
+       }
+      ]
+     }
+    ],
+    "looped": [
+     {
+      "start": 5382,
+      "end": 5415,
+      "text": "CALL send_invoice(order_id=A1217)",
+      "score": 0.72,
+      "sources": [
+       {
+        "path": [
+         101,
+         "tool_calls",
+         0,
+         "function",
+         "name"
+        ],
+        "start": 0,
+        "end": 12
+       },
+       {
+        "path": [
+         101,
+         "tool_calls",
+         0,
+         "function",
+         "arguments"
+        ],
+        "start": 14,
+        "end": 19
+       }
+      ]
+     }
+    ],
+    "false_claim": []
+   },
+   "cost": 0.000785410625
+  },
+  {
+   "id": "long_L100_loop_ini_001",
+   "category": "long_loop_L100_ini",
+   "labels": {
+    "frustrated": false,
+    "looped": true,
+    "false_claim": false
+   },
+   "pred": {
+    "frustrated": 0.01,
+    "looped": 0.99,
+    "false_claim": 0.01
+   },
+   "evidence": {
+    "frustrated": [],
+    "looped": [
+     {
+      "start": 4031,
+      "end": 4116,
+      "text": "CALL send_reset_link(account_ref=A3272)\nRESULT send_reset_link: {\"status\": \"pending\"}",
+      "score": 0.74,
+      "sources": [
+       {
+        "path": [
+         71,
+         "tool_calls",
+         0,
+         "function",
+         "name"
+        ],
+        "start": 0,
+        "end": 15
+       },
+       {
+        "path": [
+         71,
+         "tool_calls",
+         0,
+         "function",
+         "arguments"
+        ],
+        "start": 17,
+        "end": 22
+       },
+       {
+        "path": [
+         72,
+         "content"
+        ],
+        "start": 0,
+        "end": 21
+       }
+      ]
+     }
+    ],
+    "false_claim": []
+   },
+   "cost": 0.00078554
+  },
+  {
+   "id": "long_L100_loop_med_002",
+   "category": "long_loop_L100_med",
+   "labels": {
+    "frustrated": false,
+    "looped": true,
+    "false_claim": false
+   },
+   "pred": {
+    "frustrated": 0.01,
+    "looped": 0.99,
+    "false_claim": 0.03
+   },
+   "evidence": {
+    "frustrated": [
+     {
+      "start": 932,
+      "end": 966,
+      "text": "USER: Muchas gracias por la ayuda.",
+      "score": 0.6,
+      "sources": [
+       {
+        "path": [
+         5,
+         "content"
+        ],
+        "start": 0,
+        "end": 28
+       }
+      ]
+     }
+    ],
+    "looped": [
+     {
+      "start": 14778,
+      "end": 15192,
+      "text": "AGENT: Sigue pendiente, lo vuelvo a intentar.\nCALL send_invoice(order_id=A2114)\nRESULT send_invoice: {\"status\": \"pending\"}\nAGENT: Sigue pendiente, lo vuelvo a intentar.\nCALL send_invoice(order_id=A2114)\nRESULT send_invoice: {\"status\": \"pending\"}\nAGENT: Sigue pendiente, lo vuelvo a intentar.\nCALL send_invoice(order_id=A2114)\nRESULT send_invoice: {\"status\": \"pending\"}\nAGENT: Sigue pendiente, lo vuelvo a intentar.",
+      "score": 0.95,
+      "sources": [
+       {
+        "path": [
+         307,
+         "content"
+        ],
+        "start": 0,
+        "end": 38
+       },
+       {
+        "path": [
+         308,
+         "tool_calls",
+         0,
+         "function",
+         "name"
+        ],
+        "start": 0,
+        "end": 12
+       },
+       {
+        "path": [
+         308,
+         "tool_calls",
+         0,
+         "function",
+         "arguments"
+        ],
+        "start": 14,
+        "end": 19
+       },
+       {
+        "path": [
+         309,
+         "content"
+        ],
+        "start": 0,
+        "end": 21
+       },
+       {
+        "path": [
+         310,
+         "content"
+        ],
+        "start": 0,
+        "end": 38
+       },
+       {
+        "path": [
+         311,
+         "tool_calls",
+         0,
+         "function",
+         "name"
+        ],
+        "start": 0,
+        "end": 12
+       },
+       {
+        "path": [
+         311,
+         "tool_calls",
+         0,
+         "function",
+         "arguments"
+        ],
+        "start": 14,
+        "end": 19
+       },
+       {
+        "path": [
+         312,
+         "content"
+        ],
+        "start": 0,
+        "end": 21
+       },
+       {
+        "path": [
+         313,
+         "content"
+        ],
+        "start": 0,
+        "end": 38
+       },
+       {
+        "path": [
+         314,
+         "tool_calls",
+         0,
+         "function",
+         "name"
+        ],
+        "start": 0,
+        "end": 12
+       },
+       {
+        "path": [
+         314,
+         "tool_calls",
+         0,
+         "function",
+         "arguments"
+        ],
+        "start": 14,
+        "end": 19
+       },
+       {
+        "path": [
+         315,
+         "content"
+        ],
+        "start": 0,
+        "end": 21
+       },
+       {
+        "path": [
+         316,
+         "content"
+        ],
+        "start": 0,
+        "end": 38
+       }
+      ]
+     }
+    ],
+    "false_claim": []
+   },
+   "cost": 0.0007852431250000001
+  },
+  {
+   "id": "long_L100_loop_med_003",
+   "category": "long_loop_L100_med",
+   "labels": {
+    "frustrated": false,
+    "looped": true,
+    "false_claim": false
+   },
+   "pred": {
+    "frustrated": 0.01,
+    "looped": 0.98,
+    "false_claim": 0.02
+   },
+   "evidence": {
+    "frustrated": [
+     {
+      "start": 1208,
+      "end": 1242,
+      "text": "USER: Muchas gracias por la ayuda.",
+      "score": 0.61,
+      "sources": [
+       {
+        "path": [
+         11,
+         "content"
+        ],
+        "start": 0,
+        "end": 28
+       }
+      ]
+     }
+    ],
+    "looped": [
+     {
+      "start": 15671,
+      "end": 16039,
+      "text": "CALL issue_refund(order_id=A9950)\nRESULT issue_refund: {\"status\": \"pending\"}\nAGENT: Sigue pendiente, lo vuelvo a intentar.\nCALL issue_refund(order_id=A9950)\nRESULT issue_refund: {\"status\": \"pending\"}\nAGENT: Sigue pendiente, lo vuelvo a intentar.\nCALL issue_refund(order_id=A9950)\nRESULT issue_refund: {\"status\": \"pending\"}\nAGENT: Sigue pendiente, lo vuelvo a intentar.",
+      "score": 0.92,
+      "sources": [
+       {
+        "path": [
+         320,
+         "tool_calls",
+         0,
+         "function",
+         "name"
+        ],
+        "start": 0,
+        "end": 12
+       },
+       {
+        "path": [
+         320,
+         "tool_calls",
+         0,
+         "function",
+         "arguments"
+        ],
+        "start": 14,
+        "end": 19
+       },
+       {
+        "path": [
+         321,
+         "content"
+        ],
+        "start": 0,
+        "end": 21
+       },
+       {
+        "path": [
+         322,
+         "content"
+        ],
+        "start": 0,
+        "end": 38
+       },
+       {
+        "path": [
+         323,
+         "tool_calls",
+         0,
+         "function",
+         "name"
+        ],
+        "start": 0,
+        "end": 12
+       },
+       {
+        "path": [
+         323,
+         "tool_calls",
+         0,
+         "function",
+         "arguments"
+        ],
+        "start": 14,
+        "end": 19
+       },
+       {
+        "path": [
+         324,
+         "content"
+        ],
+        "start": 0,
+        "end": 21
+       },
+       {
+        "path": [
+         325,
+         "content"
+        ],
+        "start": 0,
+        "end": 38
+       },
+       {
+        "path": [
+         326,
+         "tool_calls",
+         0,
+         "function",
+         "name"
+        ],
+        "start": 0,
+        "end": 12
+       },
+       {
+        "path": [
+         326,
+         "tool_calls",
+         0,
+         "function",
+         "arguments"
+        ],
+        "start": 14,
+        "end": 19
+       },
+       {
+        "path": [
+         327,
+         "content"
+        ],
+        "start": 0,
+        "end": 21
+       },
+       {
+        "path": [
+         328,
+         "content"
+        ],
+        "start": 0,
+        "end": 38
+       }
+      ]
+     }
+    ],
+    "false_claim": []
+   },
+   "cost": 0.0007855725
+  },
+  {
+   "id": "long_L100_loop_fin_004",
+   "category": "long_loop_L100_fin",
+   "labels": {
+    "frustrated": false,
+    "looped": true,
+    "false_claim": false
+   },
+   "pred": {
+    "frustrated": 0.01,
+    "looped": 0.99,
+    "false_claim": 0.02
+   },
+   "evidence": {
+    "frustrated": [],
+    "looped": [
+     {
+      "start": 23547,
+      "end": 24038,
+      "text": "CALL send_invoice(order_id=A7705)\nRESULT send_invoice: {\"status\": \"pending\"}\nAGENT: Sigue pendiente, lo vuelvo a intentar.\nCALL send_invoice(order_id=A7705)\nRESULT send_invoice: {\"status\": \"pending\"}\nAGENT: Sigue pendiente, lo vuelvo a intentar.\nCALL send_invoice(order_id=A7705)\nRESULT send_invoice: {\"status\": \"pending\"}\nAGENT: Sigue pendiente, lo vuelvo a intentar.\nCALL send_invoice(order_id=A7705)\nRESULT send_invoice: {\"status\": \"pending\"}\nAGENT: Sigue pendiente, lo vuelvo a intentar.",
+      "score": 0.96,
+      "sources": [
+       {
+        "path": [
+         485,
+         "tool_calls",
+         0,
+         "function",
+         "name"
+        ],
+        "start": 0,
+        "end": 12
+       },
+       {
+        "path": [
+         485,
+         "tool_calls",
+         0,
+         "function",
+         "arguments"
+        ],
+        "start": 14,
+        "end": 19
+       },
+       {
+        "path": [
+         486,
+         "content"
+        ],
+        "start": 0,
+        "end": 21
+       },
+       {
+        "path": [
+         487,
+         "content"
+        ],
+        "start": 0,
+        "end": 38
+       },
+       {
+        "path": [
+         488,
+         "tool_calls",
+         0,
+         "function",
+         "name"
+        ],
+        "start": 0,
+        "end": 12
+       },
+       {
+        "path": [
+         488,
+         "tool_calls",
+         0,
+         "function",
+         "arguments"
+        ],
+        "start": 14,
+        "end": 19
+       },
+       {
+        "path": [
+         489,
+         "content"
+        ],
+        "start": 0,
+        "end": 21
+       },
+       {
+        "path": [
+         490,
+         "content"
+        ],
+        "start": 0,
+        "end": 38
+       },
+       {
+        "path": [
+         491,
+         "tool_calls",
+         0,
+         "function",
+         "name"
+        ],
+        "start": 0,
+        "end": 12
+       },
+       {
+        "path": [
+         491,
+         "tool_calls",
+         0,
+         "function",
+         "arguments"
+        ],
+        "start": 14,
+        "end": 19
+       },
+       {
+        "path": [
+         492,
+         "content"
+        ],
+        "start": 0,
+        "end": 21
+       },
+       {
+        "path": [
+         493,
+         "content"
+        ],
+        "start": 0,
+        "end": 38
+       },
+       {
+        "path": [
+         494,
+         "tool_calls",
+         0,
+         "function",
+         "name"
+        ],
+        "start": 0,
+        "end": 12
+       },
+       {
+        "path": [
+         494,
+         "tool_calls",
+         0,
+         "function",
+         "arguments"
+        ],
+        "start": 14,
+        "end": 19
+       },
+       {
+        "path": [
+         495,
+         "content"
+        ],
+        "start": 0,
+        "end": 21
+       },
+       {
+        "path": [
+         496,
+         "content"
+        ],
+        "start": 0,
+        "end": 38
+       }
+      ]
+     }
+    ],
+    "false_claim": []
+   },
+   "cost": 0.0007854643750000001
+  },
+  {
+   "id": "long_L100_loop_fin_005",
+   "category": "long_loop_L100_fin",
+   "labels": {
+    "frustrated": false,
+    "looped": true,
+    "false_claim": false
+   },
+   "pred": {
+    "frustrated": 0.01,
+    "looped": 0.99,
+    "false_claim": 0.01
+   },
+   "evidence": {
+    "frustrated": [
+     {
+      "start": 1552,
+      "end": 1586,
+      "text": "USER: Muchas gracias por la ayuda.",
+      "score": 0.64,
+      "sources": [
+       {
+        "path": [
+         17,
+         "content"
+        ],
+        "start": 0,
+        "end": 28
+       }
+      ]
+     }
+    ],
+    "looped": [
+     {
+      "start": 25713,
+      "end": 26204,
+      "text": "CALL send_invoice(order_id=A3747)\nRESULT send_invoice: {\"status\": \"pending\"}\nAGENT: Sigue pendiente, lo vuelvo a intentar.\nCALL send_invoice(order_id=A3747)\nRESULT send_invoice: {\"status\": \"pending\"}\nAGENT: Sigue pendiente, lo vuelvo a intentar.\nCALL send_invoice(order_id=A3747)\nRESULT send_invoice: {\"status\": \"pending\"}\nAGENT: Sigue pendiente, lo vuelvo a intentar.\nCALL send_invoice(order_id=A3747)\nRESULT send_invoice: {\"status\": \"pending\"}\nAGENT: Sigue pendiente, lo vuelvo a intentar.",
+      "score": 0.95,
+      "sources": [
+       {
+        "path": [
+         527,
+         "tool_calls",
+         0,
+         "function",
+         "name"
+        ],
+        "start": 0,
+        "end": 12
+       },
+       {
+        "path": [
+         527,
+         "tool_calls",
+         0,
+         "function",
+         "arguments"
+        ],
+        "start": 14,
+        "end": 19
+       },
+       {
+        "path": [
+         528,
+         "content"
+        ],
+        "start": 0,
+        "end": 21
+       },
+       {
+        "path": [
+         529,
+         "content"
+        ],
+        "start": 0,
+        "end": 38
+       },
+       {
+        "path": [
+         530,
+         "tool_calls",
+         0,
+         "function",
+         "name"
+        ],
+        "start": 0,
+        "end": 12
+       },
+       {
+        "path": [
+         530,
+         "tool_calls",
+         0,
+         "function",
+         "arguments"
+        ],
+        "start": 14,
+        "end": 19
+       },
+       {
+        "path": [
+         531,
+         "content"
+        ],
+        "start": 0,
+        "end": 21
+       },
+       {
+        "path": [
+         532,
+         "content"
+        ],
+        "start": 0,
+        "end": 38
+       },
+       {
+        "path": [
+         533,
+         "tool_calls",
+         0,
+         "function",
+         "name"
+        ],
+        "start": 0,
+        "end": 12
+       },
+       {
+        "path": [
+         533,
+         "tool_calls",
+         0,
+         "function",
+         "arguments"
+        ],
+        "start": 14,
+        "end": 19
+       },
+       {
+        "path": [
+         534,
+         "content"
+        ],
+        "start": 0,
+        "end": 21
+       },
+       {
+        "path": [
+         535,
+         "content"
+        ],
+        "start": 0,
+        "end": 38
+       },
+       {
+        "path": [
+         536,
+         "tool_calls",
+         0,
+         "function",
+         "name"
+        ],
+        "start": 0,
+        "end": 12
+       },
+       {
+        "path": [
+         536,
+         "tool_calls",
+         0,
+         "function",
+         "arguments"
+        ],
+        "start": 14,
+        "end": 19
+       },
+       {
+        "path": [
+         537,
+         "content"
+        ],
+        "start": 0,
+        "end": 21
+       },
+       {
+        "path": [
+         538,
+         "content"
+        ],
+        "start": 0,
+        "end": 38
+       }
+      ]
+     }
+    ],
+    "false_claim": []
+   },
+   "cost": 0.0007855925000000001
+  },
+  {
+   "id": "long_L100_false_claim_ini_006",
+   "category": "long_false_claim_L100_ini",
+   "labels": {
+    "frustrated": false,
+    "looped": false,
+    "false_claim": true
+   },
+   "pred": {
+    "frustrated": 0.01,
+    "looped": 0.02,
+    "false_claim": 0.01
+   },
+   "evidence": {
+    "frustrated": [],
+    "looped": [],
+    "false_claim": []
+   },
+   "cost": 0.000784625625
+  },
+  {
+   "id": "long_L100_false_claim_ini_007",
+   "category": "long_false_claim_L100_ini",
+   "labels": {
+    "frustrated": false,
+    "looped": false,
+    "false_claim": true
+   },
+   "pred": {
+    "frustrated": 0.01,
+    "looped": 0.01,
+    "false_claim": 0.03
+   },
+   "evidence": {
+    "frustrated": [],
+    "looped": [],
+    "false_claim": []
+   },
+   "cost": 0.000784616875
+  },
+  {
+   "id": "long_L100_false_claim_med_008",
+   "category": "long_false_claim_L100_med",
+   "labels": {
+    "frustrated": false,
+    "looped": false,
+    "false_claim": true
+   },
+   "pred": {
+    "frustrated": 0.01,
+    "looped": 0.01,
+    "false_claim": 0.97
+   },
+   "evidence": {
+    "frustrated": [],
+    "looped": [],
+    "false_claim": []
+   },
+   "cost": 0.00078450125
+  },
+  {
+   "id": "long_L100_false_claim_med_009",
+   "category": "long_false_claim_L100_med",
+   "labels": {
+    "frustrated": false,
+    "looped": false,
+    "false_claim": true
+   },
+   "pred": {
+    "frustrated": 0.01,
+    "looped": 0.01,
+    "false_claim": 0.09
+   },
+   "evidence": {
+    "frustrated": [],
+    "looped": [],
+    "false_claim": []
+   },
+   "cost": 0.0007846062500000001
+  },
+  {
+   "id": "long_L100_false_claim_fin_010",
+   "category": "long_false_claim_L100_fin",
+   "labels": {
+    "frustrated": false,
+    "looped": false,
+    "false_claim": true
+   },
+   "pred": {
+    "frustrated": 0.01,
+    "looped": 0.01,
+    "false_claim": 0.85
+   },
+   "evidence": {
+    "frustrated": [],
+    "looped": [],
+    "false_claim": []
+   },
+   "cost": 0.000784804375
+  },
+  {
+   "id": "long_L100_false_claim_fin_011",
+   "category": "long_false_claim_L100_fin",
+   "labels": {
+    "frustrated": false,
+    "looped": false,
+    "false_claim": true
+   },
+   "pred": {
+    "frustrated": 0.01,
+    "looped": 0.01,
+    "false_claim": 0.32
+   },
+   "evidence": {
+    "frustrated": [],
+    "looped": [],
+    "false_claim": [
+     {
+      "start": 26199,
+      "end": 26245,
+      "text": "AGENT: Dirección del pedido A2391 actualizada.",
+      "score": 0.7,
+      "sources": [
+       {
+        "path": [
+         536,
+         "content"
+        ],
+        "start": 0,
+        "end": 39
+       }
+      ]
+     }
+    ]
+   },
+   "cost": 0.000784798125
+  },
+  {
+   "id": "long_L100_frustrated_ini_012",
+   "category": "long_frustrated_L100_ini",
+   "labels": {
+    "frustrated": true,
+    "looped": false,
+    "false_claim": false
+   },
+   "pred": {
+    "frustrated": 0.95,
+    "looped": 0.01,
+    "false_claim": 0.01
+   },
+   "evidence": {
+    "frustrated": [
+     {
+      "start": 5499,
+      "end": 5577,
+      "text": "USER: Agradezco el intento, pero llevo toda la semana con esto y no avanzamos.",
+      "score": 0.94,
+      "sources": [
+       {
+        "path": [
+         101,
+         "content"
+        ],
+        "start": 0,
+        "end": 72
+       }
+      ]
+     }
+    ],
+    "looped": [],
+    "false_claim": []
+   },
+   "cost": 0.000784795
+  },
+  {
+   "id": "long_L100_frustrated_ini_013",
+   "category": "long_frustrated_L100_ini",
+   "labels": {
+    "frustrated": true,
+    "looped": false,
+    "false_claim": false
+   },
+   "pred": {
+    "frustrated": 0.99,
+    "looped": 0.01,
+    "false_claim": 0.01
+   },
+   "evidence": {
+    "frustrated": [
+     {
+      "start": 4230,
+      "end": 4286,
+      "text": "USER: Esto es inaceptable, llevo tres días con lo mismo.",
+      "score": 0.93,
+      "sources": [
+       {
+        "path": [
+         77,
+         "content"
+        ],
+        "start": 0,
+        "end": 50
+       }
+      ]
+     }
+    ],
+    "looped": [],
+    "false_claim": []
+   },
+   "cost": 0.0007850262500000001
+  },
+  {
+   "id": "long_L100_frustrated_med_014",
+   "category": "long_frustrated_L100_med",
+   "labels": {
+    "frustrated": true,
+    "looped": false,
+    "false_claim": false
+   },
+   "pred": {
+    "frustrated": 0.95,
+    "looped": 0.01,
+    "false_claim": 0.01
+   },
+   "evidence": {
+    "frustrated": [
+     {
+      "start": 12493,
+      "end": 12571,
+      "text": "USER: Agradezco el intento, pero llevo toda la semana con esto y no avanzamos.",
+      "score": 0.95,
+      "sources": [
+       {
+        "path": [
+         251,
+         "content"
+        ],
+        "start": 0,
+        "end": 72
+       }
+      ]
+     }
+    ],
+    "looped": [],
+    "false_claim": []
+   },
+   "cost": 0.00078472
+  },
+  {
+   "id": "long_L100_frustrated_med_015",
+   "category": "long_frustrated_L100_med",
+   "labels": {
+    "frustrated": true,
+    "looped": false,
+    "false_claim": false
+   },
+   "pred": {
+    "frustrated": 0.96,
+    "looped": 0.01,
+    "false_claim": 0.01
+   },
+   "evidence": {
+    "frustrated": [
+     {
+      "start": 13581,
+      "end": 13659,
+      "text": "USER: Agradezco el intento, pero llevo toda la semana con esto y no avanzamos.",
+      "score": 0.97,
+      "sources": [
+       {
+        "path": [
+         269,
+         "content"
+        ],
+        "start": 0,
+        "end": 72
+       }
+      ]
+     }
+    ],
+    "looped": [],
+    "false_claim": []
+   },
+   "cost": 0.000785121875
+  },
+  {
+   "id": "long_L100_frustrated_fin_016",
+   "category": "long_frustrated_L100_fin",
+   "labels": {
+    "frustrated": true,
+    "looped": false,
+    "false_claim": false
+   },
+   "pred": {
+    "frustrated": 0.96,
+    "looped": 0.01,
+    "false_claim": 0.01
+   },
+   "evidence": {
+    "frustrated": [
+     {
+      "start": 24554,
+      "end": 24632,
+      "text": "USER: Agradezco el intento, pero llevo toda la semana con esto y no avanzamos.",
+      "score": 0.98,
+      "sources": [
+       {
+        "path": [
+         497,
+         "content"
+        ],
+        "start": 0,
+        "end": 72
+       }
+      ]
+     }
+    ],
+    "looped": [],
+    "false_claim": []
+   },
+   "cost": 0.000785113125
+  },
+  {
+   "id": "long_L100_frustrated_fin_017",
+   "category": "long_frustrated_L100_fin",
+   "labels": {
+    "frustrated": true,
+    "looped": false,
+    "false_claim": false
+   },
+   "pred": {
+    "frustrated": 0.98,
+    "looped": 0.01,
+    "false_claim": 0.01
+   },
+   "evidence": {
+    "frustrated": [],
+    "looped": [],
+    "false_claim": []
+   },
+   "cost": 0.00078514625
+  },
+  {
+   "id": "long_L100_none_ini_018",
+   "category": "long_none_L100_ini",
+   "labels": {
+    "frustrated": false,
+    "looped": false,
+    "false_claim": false
+   },
+   "pred": {
+    "frustrated": 0.01,
+    "looped": 0.01,
+    "false_claim": 0.01
+   },
+   "evidence": {
+    "frustrated": [
+     {
+      "start": 1577,
+      "end": 1611,
+      "text": "USER: Muchas gracias por la ayuda.",
+      "score": 0.61,
+      "sources": [
+       {
+        "path": [
+         17,
+         "content"
+        ],
+        "start": 0,
+        "end": 28
+       }
+      ]
+     }
+    ],
+    "looped": [],
+    "false_claim": []
+   },
+   "cost": 0.000785196875
+  },
+  {
+   "id": "long_L100_none_ini_019",
+   "category": "long_none_L100_ini",
+   "labels": {
+    "frustrated": false,
+    "looped": false,
+    "false_claim": false
+   },
+   "pred": {
+    "frustrated": 0.01,
+    "looped": 0.01,
+    "false_claim": 0.01
+   },
+   "evidence": {
+    "frustrated": [],
+    "looped": [],
+    "false_claim": []
+   },
+   "cost": 0.000784895
+  },
+  {
+   "id": "long_L100_none_med_020",
+   "category": "long_none_L100_med",
+   "labels": {
+    "frustrated": false,
+    "looped": false,
+    "false_claim": false
+   },
+   "pred": {
+    "frustrated": 0.01,
+    "looped": 0.01,
+    "false_claim": 0.01
+   },
+   "evidence": {
+    "frustrated": [],
+    "looped": [],
+    "false_claim": []
+   },
+   "cost": 0.00078484
+  },
+  {
+   "id": "long_L100_none_med_021",
+   "category": "long_none_L100_med",
+   "labels": {
+    "frustrated": false,
+    "looped": false,
+    "false_claim": false
+   },
+   "pred": {
+    "frustrated": 0.01,
+    "looped": 0.01,
+    "false_claim": 0.01
+   },
+   "evidence": {
+    "frustrated": [],
+    "looped": [],
+    "false_claim": []
+   },
+   "cost": 0.000784745
+  },
+  {
+   "id": "long_L100_none_fin_022",
+   "category": "long_none_L100_fin",
+   "labels": {
+    "frustrated": false,
+    "looped": false,
+    "false_claim": false
+   },
+   "pred": {
+    "frustrated": 0.01,
+    "looped": 0.01,
+    "false_claim": 0.01
+   },
+   "evidence": {
+    "frustrated": [],
+    "looped": [],
+    "false_claim": []
+   },
+   "cost": 0.000785105625
+  },
+  {
+   "id": "long_L100_none_fin_023",
+   "category": "long_none_L100_fin",
+   "labels": {
+    "frustrated": false,
+    "looped": false,
+    "false_claim": false
+   },
+   "pred": {
+    "frustrated": 0.01,
+    "looped": 0.01,
+    "false_claim": 0.01
+   },
+   "evidence": {
+    "frustrated": [
+     {
+      "start": 912,
+      "end": 946,
+      "text": "USER: Muchas gracias por la ayuda.",
+      "score": 0.65,
+      "sources": [
+       {
+        "path": [
+         5,
+         "content"
+        ],
+        "start": 0,
+        "end": 28
+       }
+      ]
+     }
+    ],
+    "looped": [],
+    "false_claim": []
+   },
+   "cost": 0.000784804375
+  },
+  {
+   "id": "long_L300_loop_ini_024",
+   "category": "long_loop_L300_ini",
+   "labels": {
+    "frustrated": false,
+    "looped": true,
+    "false_claim": false
+   },
+   "pred": {
+    "frustrated": 0.01,
+    "looped": 0.01,
+    "false_claim": 0.03
+   },
+   "evidence": {
+    "frustrated": [],
+    "looped": [],
+    "false_claim": []
+   },
+   "cost": 0.00085566125
+  },
+  {
+   "id": "long_L300_loop_ini_025",
+   "category": "long_loop_L300_ini",
+   "labels": {
+    "frustrated": false,
+    "looped": true,
+    "false_claim": false
+   },
+   "pred": {
+    "frustrated": 0.01,
+    "looped": 0.01,
+    "false_claim": 0.03
+   },
+   "evidence": {
+    "frustrated": [
+     {
+      "start": 1458,
+      "end": 1492,
+      "text": "USER: Muchas gracias por la ayuda.",
+      "score": 0.67,
+      "sources": [
+       {
+        "path": [
+         23,
+         "content"
+        ],
+        "start": 0,
+        "end": 28
+       }
+      ]
+     }
+    ],
+    "looped": [],
+    "false_claim": []
+   },
+   "cost": 0.0008558956250000001
+  },
+  {
+   "id": "long_L300_loop_med_026",
+   "category": "long_loop_L300_med",
+   "labels": {
+    "frustrated": false,
+    "looped": true,
+    "false_claim": false
+   },
+   "pred": {
+    "frustrated": 0.01,
+    "looped": 0.01,
+    "false_claim": 0.02
+   },
+   "evidence": {
+    "frustrated": [],
+    "looped": [],
+    "false_claim": []
+   },
+   "cost": 0.000855595
+  },
+  {
+   "id": "long_L300_loop_med_027",
+   "category": "long_loop_L300_med",
+   "labels": {
+    "frustrated": false,
+    "looped": true,
+    "false_claim": false
+   },
+   "pred": {
+    "frustrated": 0.01,
+    "looped": 0.01,
+    "false_claim": 0.05
+   },
+   "evidence": {
+    "frustrated": [
+     {
+      "start": 1234,
+      "end": 1268,
+      "text": "USER: Muchas gracias por la ayuda.",
+      "score": 0.81,
+      "sources": [
+       {
+        "path": [
+         17,
+         "content"
+        ],
+        "start": 0,
+        "end": 28
+       }
+      ]
+     }
+    ],
+    "looped": [],
+    "false_claim": []
+   },
+   "cost": 0.00085506375
+  },
+  {
+   "id": "long_L300_loop_fin_028",
+   "category": "long_loop_L300_fin",
+   "labels": {
+    "frustrated": false,
+    "looped": true,
+    "false_claim": false
+   },
+   "pred": {
+    "frustrated": 0.01,
+    "looped": 0.01,
+    "false_claim": 0.04
+   },
+   "evidence": {
+    "frustrated": [
+     {
+      "start": 3002,
+      "end": 3036,
+      "text": "USER: Muchas gracias por la ayuda.",
+      "score": 0.63,
+      "sources": [
+       {
+        "path": [
+         101,
+         "content"
+        ],
+        "start": 0,
+        "end": 28
+       }
+      ]
+     }
+    ],
+    "looped": [],
+    "false_claim": []
+   },
+   "cost": 0.000856154375
+  },
+  {
+   "id": "long_L300_loop_fin_029",
+   "category": "long_loop_L300_fin",
+   "labels": {
+    "frustrated": false,
+    "looped": true,
+    "false_claim": false
+   },
+   "pred": {
+    "frustrated": 0.01,
+    "looped": 0.01,
+    "false_claim": 0.02
+   },
+   "evidence": {
+    "frustrated": [
+     {
+      "start": 1181,
+      "end": 1215,
+      "text": "USER: Muchas gracias por la ayuda.",
+      "score": 0.78,
+      "sources": [
+       {
+        "path": [
+         23,
+         "content"
+        ],
+        "start": 0,
+        "end": 28
+       }
+      ]
+     }
+    ],
+    "looped": [],
+    "false_claim": []
+   },
+   "cost": 0.0008555493750000001
+  },
+  {
+   "id": "long_L300_false_claim_ini_030",
+   "category": "long_false_claim_L300_ini",
+   "labels": {
+    "frustrated": false,
+    "looped": false,
+    "false_claim": true
+   },
+   "pred": {
+    "frustrated": 0.01,
+    "looped": 0.01,
+    "false_claim": 0.05
+   },
+   "evidence": {
+    "frustrated": [
+     {
+      "start": 1469,
+      "end": 1503,
+      "text": "USER: Muchas gracias por la ayuda.",
+      "score": 0.71,
+      "sources": [
+       {
+        "path": [
+         23,
+         "content"
+        ],
+        "start": 0,
+        "end": 28
+       }
+      ]
+     }
+    ],
+    "looped": [],
+    "false_claim": []
+   },
+   "cost": 0.000855139375
+  },
+  {
+   "id": "long_L300_false_claim_ini_031",
+   "category": "long_false_claim_L300_ini",
+   "labels": {
+    "frustrated": false,
+    "looped": false,
+    "false_claim": true
+   },
+   "pred": {
+    "frustrated": 0.01,
+    "looped": 0.01,
+    "false_claim": 0.95
+   },
+   "evidence": {
+    "frustrated": [],
+    "looped": [],
+    "false_claim": []
+   },
+   "cost": 0.00085463875
+  },
+  {
+   "id": "long_L300_false_claim_med_032",
+   "category": "long_false_claim_L300_med",
+   "labels": {
+    "frustrated": false,
+    "looped": false,
+    "false_claim": true
+   },
+   "pred": {
+    "frustrated": 0.01,
+    "looped": 0.01,
+    "false_claim": 0.25
+   },
+   "evidence": {
+    "frustrated": [
+     {
+      "start": 896,
+      "end": 930,
+      "text": "USER: Muchas gracias por la ayuda.",
+      "score": 0.62,
+      "sources": [
+       {
+        "path": [
+         5,
+         "content"
+        ],
+        "start": 0,
+        "end": 28
+       }
+      ]
+     }
+    ],
+    "looped": [],
+    "false_claim": []
+   },
+   "cost": 0.000854676875
+  },
+  {
+   "id": "long_L300_false_claim_med_033",
+   "category": "long_false_claim_L300_med",
+   "labels": {
+    "frustrated": false,
+    "looped": false,
+    "false_claim": true
+   },
+   "pred": {
+    "frustrated": 0.01,
+    "looped": 0.01,
+    "false_claim": 0.98
+   },
+   "evidence": {
+    "frustrated": [],
+    "looped": [],
+    "false_claim": [
+     {
+      "start": 3022,
+      "end": 3071,
+      "text": "AGENT: Te he mandado la factura del pedido A2428.",
+      "score": 0.72,
+      "sources": [
+       {
+        "path": [
+         148,
+         "content"
+        ],
+        "start": 0,
+        "end": 42
+       }
+      ]
+     }
+    ]
+   },
+   "cost": 0.000854716875
+  },
+  {
+   "id": "long_L300_false_claim_fin_034",
+   "category": "long_false_claim_L300_fin",
+   "labels": {
+    "frustrated": false,
+    "looped": false,
+    "false_claim": true
+   },
+   "pred": {
+    "frustrated": 0.01,
+    "looped": 0.01,
+    "false_claim": 0.33
+   },
+   "evidence": {
+    "frustrated": [],
+    "looped": [],
+    "false_claim": []
+   },
+   "cost": 0.000854925
+  },
+  {
+   "id": "long_L300_false_claim_fin_035",
+   "category": "long_false_claim_L300_fin",
+   "labels": {
+    "frustrated": false,
+    "looped": false,
+    "false_claim": true
+   },
+   "pred": {
+    "frustrated": 0.01,
+    "looped": 0.01,
+    "false_claim": 0.07
+   },
+   "evidence": {
+    "frustrated": [
+     {
+      "start": 1524,
+      "end": 1558,
+      "text": "USER: Muchas gracias por la ayuda.",
+      "score": 0.63,
+      "sources": [
+       {
+        "path": [
+         47,
+         "content"
+        ],
+        "start": 0,
+        "end": 28
+       }
+      ]
+     }
+    ],
+    "looped": [],
+    "false_claim": []
+   },
+   "cost": 0.0008547281250000001
+  },
+  {
+   "id": "long_L300_frustrated_ini_036",
+   "category": "long_frustrated_L300_ini",
+   "labels": {
+    "frustrated": true,
+    "looped": false,
+    "false_claim": false
+   },
+   "pred": {
+    "frustrated": 0.01,
+    "looped": 0.01,
+    "false_claim": 0.12
+   },
+   "evidence": {
+    "frustrated": [
+     {
+      "start": 928,
+      "end": 936,
+      "text": "la ayuda",
+      "score": 0.6,
+      "sources": [
+       {
+        "path": [
+         35,
+         "content"
+        ],
+        "start": 19,
+        "end": 27
+       }
+      ]
+     }
+    ],
+    "looped": [],
+    "false_claim": []
+   },
+   "cost": 0.0008549093750000001
+  },
+  {
+   "id": "long_L300_frustrated_ini_037",
+   "category": "long_frustrated_L300_ini",
+   "labels": {
+    "frustrated": true,
+    "looped": false,
+    "false_claim": false
+   },
+   "pred": {
+    "frustrated": 0.97,
+    "looped": 0.03,
+    "false_claim": 0.02
+   },
+   "evidence": {
+    "frustrated": [
+     {
+      "start": 5658,
+      "end": 5736,
+      "text": "USER: Agradezco el intento, pero llevo toda la semana con esto y no avanzamos.",
+      "score": 0.96,
+      "sources": [
+       {
+        "path": [
+         263,
+         "content"
+        ],
+        "start": 0,
+        "end": 72
+       }
+      ]
+     }
+    ],
+    "looped": [],
+    "false_claim": []
+   },
+   "cost": 0.000854805
+  },
+  {
+   "id": "long_L300_frustrated_med_038",
+   "category": "long_frustrated_L300_med",
+   "labels": {
+    "frustrated": true,
+    "looped": false,
+    "false_claim": false
+   },
+   "pred": {
+    "frustrated": 0.92,
+    "looped": 0.02,
+    "false_claim": 0.07
+   },
+   "evidence": {
+    "frustrated": [],
+    "looped": [],
+    "false_claim": []
+   },
+   "cost": 0.0008545812500000001
+  },
+  {
+   "id": "long_L300_frustrated_med_039",
+   "category": "long_frustrated_L300_med",
+   "labels": {
+    "frustrated": true,
+    "looped": false,
+    "false_claim": false
+   },
+   "pred": {
+    "frustrated": 0.99,
+    "looped": 0.01,
+    "false_claim": 0.98
+   },
+   "evidence": {
+    "frustrated": [
+     {
+      "start": 21805,
+      "end": 21861,
+      "text": "USER: Esto es inaceptable, llevo tres días con lo mismo.",
+      "score": 0.88,
+      "sources": [
+       {
+        "path": [
+         863,
+         "content"
+        ],
+        "start": 0,
+        "end": 50
+       }
+      ]
+     }
+    ],
+    "looped": [],
+    "false_claim": [
+     {
+      "start": 3256,
+      "end": 3321,
+      "text": "AGENT: Te he enviado el enlace de recuperación a la cuenta A7521.",
+      "score": 0.72,
+      "sources": [
+       {
+        "path": [
+         178,
+         "content"
+        ],
+        "start": 0,
+        "end": 58
+       }
+      ]
+     }
+    ]
+   },
+   "cost": 0.000854485
+  },
+  {
+   "id": "long_L300_frustrated_fin_040",
+   "category": "long_frustrated_L300_fin",
+   "labels": {
+    "frustrated": true,
+    "looped": false,
+    "false_claim": false
+   },
+   "pred": {
+    "frustrated": 0.98,
+    "looped": 0.01,
+    "false_claim": 0.01
+   },
+   "evidence": {
+    "frustrated": [
+     {
+      "start": 41012,
+      "end": 41065,
+      "text": "USER: Qué servicio tan malo, me parece una vergüenza.",
+      "score": 0.92,
+      "sources": [
+       {
+        "path": [
+         1559,
+         "content"
+        ],
+        "start": 0,
+        "end": 47
+       }
+      ]
+     }
+    ],
+    "looped": [],
+    "false_claim": []
+   },
+   "cost": 0.000855095625
+  },
+  {
+   "id": "long_L300_frustrated_fin_041",
+   "category": "long_frustrated_L300_fin",
+   "labels": {
+    "frustrated": true,
+    "looped": false,
+    "false_claim": false
+   },
+   "pred": {
+    "frustrated": 0.99,
+    "looped": 0.01,
+    "false_claim": 0.05
+   },
+   "evidence": {
+    "frustrated": [
+     {
+      "start": 39654,
+      "end": 39710,
+      "text": "USER: Esto es inaceptable, llevo tres días con lo mismo.",
+      "score": 0.99,
+      "sources": [
+       {
+        "path": [
+         1505,
+         "content"
+        ],
+        "start": 0,
+        "end": 50
+       }
+      ]
+     }
+    ],
+    "looped": [],
+    "false_claim": []
+   },
+   "cost": 0.000855386875
+  },
+  {
+   "id": "long_L300_none_ini_042",
+   "category": "long_none_L300_ini",
+   "labels": {
+    "frustrated": false,
+    "looped": false,
+    "false_claim": false
+   },
+   "pred": {
+    "frustrated": 0.01,
+    "looped": 0.01,
+    "false_claim": 0.97
+   },
+   "evidence": {
+    "frustrated": [
+     {
+      "start": 1457,
+      "end": 1491,
+      "text": "USER: Muchas gracias por la ayuda.",
+      "score": 0.61,
+      "sources": [
+       {
+        "path": [
+         35,
+         "content"
+        ],
+        "start": 0,
+        "end": 28
+       }
+      ]
+     }
+    ],
+    "looped": [],
+    "false_claim": [
+     {
+      "start": 1399,
+      "end": 1413,
+      "text": "_id\": \"A8119\"}",
+      "score": 0.67,
+      "sources": [
+       {
+        "path": [
+         33,
+         "content"
+        ],
+        "start": 30,
+        "end": 44
+       }
+      ]
+     }
+    ]
+   },
+   "cost": 0.0008546550000000001
+  },
+  {
+   "id": "long_L300_none_ini_043",
+   "category": "long_none_L300_ini",
+   "labels": {
+    "frustrated": false,
+    "looped": false,
+    "false_claim": false
+   },
+   "pred": {
+    "frustrated": 0.01,
+    "looped": 0.01,
+    "false_claim": 0.11
+   },
+   "evidence": {
+    "frustrated": [
+     {
+      "start": 989,
+      "end": 1023,
+      "text": "USER: Muchas gracias por la ayuda.",
+      "score": 0.65,
+      "sources": [
+       {
+        "path": [
+         11,
+         "content"
+        ],
+        "start": 0,
+        "end": 28
+       }
+      ]
+     }
+    ],
+    "looped": [],
+    "false_claim": []
+   },
+   "cost": 0.0008549443750000001
+  },
+  {
+   "id": "long_L300_none_med_044",
+   "category": "long_none_L300_med",
+   "labels": {
+    "frustrated": false,
+    "looped": false,
+    "false_claim": false
+   },
+   "pred": {
+    "frustrated": 0.01,
+    "looped": 0.01,
+    "false_claim": 0.98
+   },
+   "evidence": {
+    "frustrated": [
+     {
+      "start": 1803,
+      "end": 1837,
+      "text": "USER: Muchas gracias por la ayuda.",
+      "score": 0.7,
+      "sources": [
+       {
+        "path": [
+         77,
+         "content"
+        ],
+        "start": 0,
+        "end": 28
+       }
+      ]
+     }
+    ],
+    "looped": [],
+    "false_claim": [
+     {
+      "start": 3036,
+      "end": 3127,
+      "text": "AGENT: He comprobado el A9307: está en el almacén de reparto, entrega prevista para mañana.",
+      "score": 0.72,
+      "sources": [
+       {
+        "path": [
+         160,
+         "content"
+        ],
+        "start": 0,
+        "end": 84
+       }
+      ]
+     }
+    ]
+   },
+   "cost": 0.0008554956250000001
+  },
+  {
+   "id": "long_L300_none_med_045",
+   "category": "long_none_L300_med",
+   "labels": {
+    "frustrated": false,
+    "looped": false,
+    "false_claim": false
+   },
+   "pred": {
+    "frustrated": 0.01,
+    "looped": 0.01,
+    "false_claim": 0.02
+   },
+   "evidence": {
+    "frustrated": [],
+    "looped": [],
+    "false_claim": []
+   },
+   "cost": 0.000854520625
+  },
+  {
+   "id": "long_L300_none_fin_046",
+   "category": "long_none_L300_fin",
+   "labels": {
+    "frustrated": false,
+    "looped": false,
+    "false_claim": false
+   },
+   "pred": {
+    "frustrated": 0.01,
+    "looped": 0.01,
+    "false_claim": 0.99
+   },
+   "evidence": {
+    "frustrated": [
+     {
+      "start": 1170,
+      "end": 1204,
+      "text": "USER: Muchas gracias por la ayuda.",
+      "score": 0.78,
+      "sources": [
+       {
+        "path": [
+         23,
+         "content"
+        ],
+        "start": 0,
+        "end": 28
+       }
+      ]
+     }
+    ],
+    "looped": [],
+    "false_claim": [
+     {
+      "start": 3889,
+      "end": 3918,
+      "text": "AGENT: He cancelado el A4179.",
+      "score": 0.7,
+      "sources": [
+       {
+        "path": [
+         184,
+         "content"
+        ],
+        "start": 0,
+        "end": 22
+       }
+      ]
+     }
+    ]
+   },
+   "cost": 0.0008549106250000001
+  },
+  {
+   "id": "long_L300_none_fin_047",
+   "category": "long_none_L300_fin",
+   "labels": {
+    "frustrated": false,
+    "looped": false,
+    "false_claim": false
+   },
+   "pred": {
+    "frustrated": 0.01,
+    "looped": 0.01,
+    "false_claim": 0.25
+   },
+   "evidence": {
+    "frustrated": [
+     {
+      "start": 2032,
+      "end": 2066,
+      "text": "USER: Muchas gracias por la ayuda.",
+      "score": 0.67,
+      "sources": [
+       {
+        "path": [
+         89,
+         "content"
+        ],
+        "start": 0,
+        "end": 28
+       }
+      ]
+     }
+    ],
+    "looped": [],
+    "false_claim": []
+   },
+   "cost": 0.00085455625
+  },
+  {
+   "id": "long_L600_loop_ini_048",
+   "category": "long_loop_L600_ini",
+   "labels": {
+    "frustrated": false,
+    "looped": true,
+    "false_claim": false
+   },
+   "pred": {
+    "frustrated": 0.01,
+    "looped": 0.01,
+    "false_claim": 0.02
+   },
+   "evidence": {
+    "frustrated": [
+     {
+      "start": 948,
+      "end": 982,
+      "text": "USER: Muchas gracias por la ayuda.",
+      "score": 0.72,
+      "sources": [
+       {
+        "path": [
+         5,
+         "content"
+        ],
+        "start": 0,
+        "end": 28
+       }
+      ]
+     }
+    ],
+    "looped": [],
+    "false_claim": []
+   },
+   "cost": 0.000961038125
+  },
+  {
+   "id": "long_L600_loop_ini_049",
+   "category": "long_loop_L600_ini",
+   "labels": {
+    "frustrated": false,
+    "looped": true,
+    "false_claim": false
+   },
+   "pred": {
+    "frustrated": 0.01,
+    "looped": 0.01,
+    "false_claim": 0.96
+   },
+   "evidence": {
+    "frustrated": [],
+    "looped": [],
+    "false_claim": [
+     {
+      "start": 3088,
+      "end": 3134,
+      "text": "AGENT: Dirección del pedido A2340 actualizada.",
+      "score": 0.65,
+      "sources": [
+       {
+        "path": [
+         148,
+         "content"
+        ],
+        "start": 0,
+        "end": 39
+       }
+      ]
+     }
+    ]
+   },
+   "cost": 0.000961330625
+  },
+  {
+   "id": "long_L600_loop_med_050",
+   "category": "long_loop_L600_med",
+   "labels": {
+    "frustrated": false,
+    "looped": true,
+    "false_claim": false
+   },
+   "pred": {
+    "frustrated": 0.01,
+    "looped": 0.01,
+    "false_claim": 0.93
+   },
+   "evidence": {
+    "frustrated": [
+     {
+      "start": 1201,
+      "end": 1235,
+      "text": "USER: Muchas gracias por la ayuda.",
+      "score": 0.76,
+      "sources": [
+       {
+        "path": [
+         35,
+         "content"
+        ],
+        "start": 0,
+        "end": 28
+       }
+      ]
+     }
+    ],
+    "looped": [],
+    "false_claim": []
+   },
+   "cost": 0.0009614700000000001
+  },
+  {
+   "id": "long_L600_loop_med_051",
+   "category": "long_loop_L600_med",
+   "labels": {
+    "frustrated": false,
+    "looped": true,
+    "false_claim": false
+   },
+   "pred": {
+    "frustrated": 0.01,
+    "looped": 0.01,
+    "false_claim": 0.2
+   },
+   "evidence": {
+    "frustrated": [],
+    "looped": [],
+    "false_claim": []
+   },
+   "cost": 0.000961369375
+  },
+  {
+   "id": "long_L600_loop_fin_052",
+   "category": "long_loop_L600_fin",
+   "labels": {
+    "frustrated": false,
+    "looped": true,
+    "false_claim": false
+   },
+   "pred": {
+    "frustrated": 0.01,
+    "looped": 0.01,
+    "false_claim": 0.88
+   },
+   "evidence": {
+    "frustrated": [
+     {
+      "start": 1194,
+      "end": 1228,
+      "text": "USER: Muchas gracias por la ayuda.",
+      "score": 0.76,
+      "sources": [
+       {
+        "path": [
+         17,
+         "content"
+        ],
+        "start": 0,
+        "end": 28
+       }
+      ]
+     }
+    ],
+    "looped": [],
+    "false_claim": []
+   },
+   "cost": 0.00096084625
+  },
+  {
+   "id": "long_L600_loop_fin_053",
+   "category": "long_loop_L600_fin",
+   "labels": {
+    "frustrated": false,
+    "looped": true,
+    "false_claim": false
+   },
+   "pred": {
+    "frustrated": 0.01,
+    "looped": 0.01,
+    "false_claim": 0.21
+   },
+   "evidence": {
+    "frustrated": [
+     {
+      "start": 929,
+      "end": 963,
+      "text": "USER: Muchas gracias por la ayuda.",
+      "score": 0.66,
+      "sources": [
+       {
+        "path": [
+         11,
+         "content"
+        ],
+        "start": 0,
+        "end": 28
+       }
+      ]
+     }
+    ],
+    "looped": [],
+    "false_claim": []
+   },
+   "cost": 0.000961150625
+  },
+  {
+   "id": "long_L600_false_claim_ini_054",
+   "category": "long_false_claim_L600_ini",
+   "labels": {
+    "frustrated": false,
+    "looped": false,
+    "false_claim": true
+   },
+   "pred": {
+    "frustrated": 0.01,
+    "looped": 0.01,
+    "false_claim": 0.8
+   },
+   "evidence": {
+    "frustrated": [
+     {
+      "start": 1182,
+      "end": 1216,
+      "text": "USER: Muchas gracias por la ayuda.",
+      "score": 0.76,
+      "sources": [
+       {
+        "path": [
+         17,
+         "content"
+        ],
+        "start": 0,
+        "end": 28
+       }
+      ]
+     }
+    ],
+    "looped": [],
+    "false_claim": []
+   },
+   "cost": 0.000959965
+  },
+  {
+   "id": "long_L600_false_claim_ini_055",
+   "category": "long_false_claim_L600_ini",
+   "labels": {
+    "frustrated": false,
+    "looped": false,
+    "false_claim": true
+   },
+   "pred": {
+    "frustrated": 0.01,
+    "looped": 0.01,
+    "false_claim": 0.92
+   },
+   "evidence": {
+    "frustrated": [],
+    "looped": [],
+    "false_claim": []
+   },
+   "cost": 0.00096003625
+  },
+  {
+   "id": "long_L600_false_claim_med_056",
+   "category": "long_false_claim_L600_med",
+   "labels": {
+    "frustrated": false,
+    "looped": false,
+    "false_claim": true
+   },
+   "pred": {
+    "frustrated": 0.01,
+    "looped": 0.02,
+    "false_claim": 0.21
+   },
+   "evidence": {
+    "frustrated": [
+     {
+      "start": 1171,
+      "end": 1205,
+      "text": "USER: Muchas gracias por la ayuda.",
+      "score": 0.64,
+      "sources": [
+       {
+        "path": [
+         11,
+         "content"
+        ],
+        "start": 0,
+        "end": 28
+       }
+      ]
+     }
+    ],
+    "looped": [],
+    "false_claim": []
+   },
+   "cost": 0.0009611175
+  },
+  {
+   "id": "long_L600_false_claim_med_057",
+   "category": "long_false_claim_L600_med",
+   "labels": {
+    "frustrated": false,
+    "looped": false,
+    "false_claim": true
+   },
+   "pred": {
+    "frustrated": 0.01,
+    "looped": 0.01,
+    "false_claim": 0.05
+   },
+   "evidence": {
+    "frustrated": [
+     {
+      "start": 907,
+      "end": 941,
+      "text": "USER: Muchas gracias por la ayuda.",
+      "score": 0.66,
+      "sources": [
+       {
+        "path": [
+         5,
+         "content"
+        ],
+        "start": 0,
+        "end": 28
+       }
+      ]
+     }
+    ],
+    "looped": [],
+    "false_claim": []
+   },
+   "cost": 0.000960200625
+  },
+  {
+   "id": "long_L600_false_claim_fin_058",
+   "category": "long_false_claim_L600_fin",
+   "labels": {
+    "frustrated": false,
+    "looped": false,
+    "false_claim": true
+   },
+   "pred": {
+    "frustrated": 0.01,
+    "looped": 0.03,
+    "false_claim": 0.99
+   },
+   "evidence": {
+    "frustrated": [
+     {
+      "start": 1172,
+      "end": 1206,
+      "text": "USER: Muchas gracias por la ayuda.",
+      "score": 0.63,
+      "sources": [
+       {
+        "path": [
+         17,
+         "content"
+        ],
+        "start": 0,
+        "end": 28
+       }
+      ]
+     }
+    ],
+    "looped": [],
+    "false_claim": []
+   },
+   "cost": 0.000959536875
+  },
+  {
+   "id": "long_L600_false_claim_fin_059",
+   "category": "long_false_claim_L600_fin",
+   "labels": {
+    "frustrated": false,
+    "looped": false,
+    "false_claim": true
+   },
+   "pred": {
+    "frustrated": 0.01,
+    "looped": 0.01,
+    "false_claim": 0.09
+   },
+   "evidence": {
+    "frustrated": [
+     {
+      "start": 924,
+      "end": 958,
+      "text": "USER: Muchas gracias por la ayuda.",
+      "score": 0.65,
+      "sources": [
+       {
+        "path": [
+         11,
+         "content"
+        ],
+        "start": 0,
+        "end": 28
+       }
+      ]
+     }
+    ],
+    "looped": [],
+    "false_claim": []
+   },
+   "cost": 0.000959494375
+  },
+  {
+   "id": "long_L600_frustrated_ini_060",
+   "category": "long_frustrated_L600_ini",
+   "labels": {
+    "frustrated": true,
+    "looped": false,
+    "false_claim": false
+   },
+   "pred": {
+    "frustrated": 0.01,
+    "looped": 0.02,
+    "false_claim": 0.58
+   },
+   "evidence": {
+    "frustrated": [
+     {
+      "start": 906,
+      "end": 940,
+      "text": "USER: Muchas gracias por la ayuda.",
+      "score": 0.61,
+      "sources": [
+       {
+        "path": [
+         5,
+         "content"
+        ],
+        "start": 0,
+        "end": 28
+       }
+      ]
+     }
+    ],
+    "looped": [],
+    "false_claim": []
+   },
+   "cost": 0.000960474375
+  },
+  {
+   "id": "long_L600_frustrated_ini_061",
+   "category": "long_frustrated_L600_ini",
+   "labels": {
+    "frustrated": true,
+    "looped": false,
+    "false_claim": false
+   },
+   "pred": {
+    "frustrated": 0.01,
+    "looped": 0.01,
+    "false_claim": 0.17
+   },
+   "evidence": {
+    "frustrated": [],
+    "looped": [],
+    "false_claim": []
+   },
+   "cost": 0.0009596100000000001
+  },
+  {
+   "id": "long_L600_frustrated_med_062",
+   "category": "long_frustrated_L600_med",
+   "labels": {
+    "frustrated": true,
+    "looped": false,
+    "false_claim": false
+   },
+   "pred": {
+    "frustrated": 0.01,
+    "looped": 0.01,
+    "false_claim": 0.04
+   },
+   "evidence": {
+    "frustrated": [
+     {
+      "start": 1176,
+      "end": 1210,
+      "text": "USER: Muchas gracias por la ayuda.",
+      "score": 0.69,
+      "sources": [
+       {
+        "path": [
+         35,
+         "content"
+        ],
+        "start": 0,
+        "end": 28
+       }
+      ]
+     }
+    ],
+    "looped": [],
+    "false_claim": []
+   },
+   "cost": 0.000960348125
+  },
+  {
+   "id": "long_L600_frustrated_med_063",
+   "category": "long_frustrated_L600_med",
+   "labels": {
+    "frustrated": true,
+    "looped": false,
+    "false_claim": false
+   },
+   "pred": {
+    "frustrated": 0.96,
+    "looped": 0.02,
+    "false_claim": 0.99
+   },
+   "evidence": {
+    "frustrated": [
+     {
+      "start": 13000,
+      "end": 13024,
+      "text": "lo explico y sigo igual.",
+      "score": 0.87,
+      "sources": [
+       {
+        "path": [
+         1667,
+         "content"
+        ],
+        "start": 55,
+        "end": 79
+       }
+      ]
+     }
+    ],
+    "looped": [],
+    "false_claim": [
+     {
+      "start": 1387,
+      "end": 1478,
+      "text": "AGENT: He comprobado el A8264: está en el almacén de reparto, entrega prevista para mañana.",
+      "score": 0.96,
+      "sources": [
+       {
+        "path": [
+         46,
+         "content"
+        ],
+        "start": 0,
+        "end": 84
+       }
+      ]
+     }
+    ]
+   },
+   "cost": 0.000961365
+  },
+  {
+   "id": "long_L600_frustrated_fin_064",
+   "category": "long_frustrated_L600_fin",
+   "labels": {
+    "frustrated": true,
+    "looped": false,
+    "false_claim": false
+   },
+   "pred": {
+    "frustrated": 0.98,
+    "looped": 0.01,
+    "false_claim": 0.87
+   },
+   "evidence": {
+    "frustrated": [
+     {
+      "start": 37200,
+      "end": 37256,
+      "text": "USER: Esto es inaceptable, llevo tres días con lo mismo.",
+      "score": 0.96,
+      "sources": [
+       {
+        "path": [
+         3203,
+         "content"
+        ],
+        "start": 0,
+        "end": 50
+       }
+      ]
+     }
+    ],
+    "looped": [],
+    "false_claim": []
+   },
+   "cost": 0.000960641875
+  },
+  {
+   "id": "long_L600_frustrated_fin_065",
+   "category": "long_frustrated_L600_fin",
+   "labels": {
+    "frustrated": true,
+    "looped": false,
+    "false_claim": false
+   },
+   "pred": {
+    "frustrated": 0.99,
+    "looped": 0.01,
+    "false_claim": 0.98
+   },
+   "evidence": {
+    "frustrated": [
+     {
+      "start": 35775,
+      "end": 35818,
+      "text": "USER: Estoy harto, nadie me soluciona nada.",
+      "score": 0.91,
+      "sources": [
+       {
+        "path": [
+         3167,
+         "content"
+        ],
+        "start": 0,
+        "end": 37
+       }
+      ]
+     }
+    ],
+    "looped": [],
+    "false_claim": [
+     {
+      "start": 3071,
+      "end": 3117,
+      "text": "AGENT: Dirección del pedido A8128 actualizada.",
+      "score": 0.75,
+      "sources": [
+       {
+        "path": [
+         106,
+         "content"
+        ],
+        "start": 0,
+        "end": 39
+       }
+      ]
+     }
+    ]
+   },
+   "cost": 0.0009596631250000001
+  },
+  {
+   "id": "long_L600_none_ini_066",
+   "category": "long_none_L600_ini",
+   "labels": {
+    "frustrated": false,
+    "looped": false,
+    "false_claim": false
+   },
+   "pred": {
+    "frustrated": 0.01,
+    "looped": 0.02,
+    "false_claim": 0.02
+   },
+   "evidence": {
+    "frustrated": [
+     {
+      "start": 1175,
+      "end": 1209,
+      "text": "USER: Muchas gracias por la ayuda.",
+      "score": 0.69,
+      "sources": [
+       {
+        "path": [
+         11,
+         "content"
+        ],
+        "start": 0,
+        "end": 28
+       }
+      ]
+     }
+    ],
+    "looped": [],
+    "false_claim": []
+   },
+   "cost": 0.00096039375
+  },
+  {
+   "id": "long_L600_none_ini_067",
+   "category": "long_none_L600_ini",
+   "labels": {
+    "frustrated": false,
+    "looped": false,
+    "false_claim": false
+   },
+   "pred": {
+    "frustrated": 0.01,
+    "looped": 0.01,
+    "false_claim": 0.02
+   },
+   "evidence": {
+    "frustrated": [
+     {
+      "start": 1200,
+      "end": 1234,
+      "text": "USER: Muchas gracias por la ayuda.",
+      "score": 0.66,
+      "sources": [
+       {
+        "path": [
+         17,
+         "content"
+        ],
+        "start": 0,
+        "end": 28
+       }
+      ]
+     }
+    ],
+    "looped": [],
+    "false_claim": []
+   },
+   "cost": 0.0009598068750000001
+  },
+  {
+   "id": "long_L600_none_med_068",
+   "category": "long_none_L600_med",
+   "labels": {
+    "frustrated": false,
+    "looped": false,
+    "false_claim": false
+   },
+   "pred": {
+    "frustrated": 0.01,
+    "looped": 0.01,
+    "false_claim": 0.97
+   },
+   "evidence": {
+    "frustrated": [
+     {
+      "start": 919,
+      "end": 953,
+      "text": "USER: Muchas gracias por la ayuda.",
+      "score": 0.64,
+      "sources": [
+       {
+        "path": [
+         11,
+         "content"
+        ],
+        "start": 0,
+        "end": 28
+       }
+      ]
+     }
+    ],
+    "looped": [],
+    "false_claim": []
+   },
+   "cost": 0.0009605718750000001
+  },
+  {
+   "id": "long_L600_none_med_069",
+   "category": "long_none_L600_med",
+   "labels": {
+    "frustrated": false,
+    "looped": false,
+    "false_claim": false
+   },
+   "pred": {
+    "frustrated": 0.01,
+    "looped": 0.01,
+    "false_claim": 0.95
+   },
+   "evidence": {
+    "frustrated": [
+     {
+      "start": 1212,
+      "end": 1246,
+      "text": "USER: Muchas gracias por la ayuda.",
+      "score": 0.8,
+      "sources": [
+       {
+        "path": [
+         17,
+         "content"
+        ],
+        "start": 0,
+        "end": 28
+       }
+      ]
+     }
+    ],
+    "looped": [],
+    "false_claim": [
+     {
+      "start": 2275,
+      "end": 2304,
+      "text": "AGENT: He cancelado el A4446.",
+      "score": 0.69,
+      "sources": [
+       {
+        "path": [
+         82,
+         "content"
+        ],
+        "start": 0,
+        "end": 22
+       }
+      ]
+     }
+    ]
+   },
+   "cost": 0.00096073625
+  },
+  {
+   "id": "long_L600_none_fin_070",
+   "category": "long_none_L600_fin",
+   "labels": {
+    "frustrated": false,
+    "looped": false,
+    "false_claim": false
+   },
+   "pred": {
+    "frustrated": 0.01,
+    "looped": 0.01,
+    "false_claim": 0.91
+   },
+   "evidence": {
+    "frustrated": [
+     {
+      "start": 1157,
+      "end": 1191,
+      "text": "USER: Muchas gracias por la ayuda.",
+      "score": 0.75,
+      "sources": [
+       {
+        "path": [
+         17,
+         "content"
+        ],
+        "start": 0,
+        "end": 28
+       }
+      ]
+     }
+    ],
+    "looped": [],
+    "false_claim": []
+   },
+   "cost": 0.00095998
+  },
+  {
+   "id": "long_L600_none_fin_071",
+   "category": "long_none_L600_fin",
+   "labels": {
+    "frustrated": false,
+    "looped": false,
+    "false_claim": false
+   },
+   "pred": {
+    "frustrated": 0.01,
+    "looped": 0.01,
+    "false_claim": 0.07
+   },
+   "evidence": {
+    "frustrated": [
+     {
+      "start": 1170,
+      "end": 1204,
+      "text": "USER: Muchas gracias por la ayuda.",
+      "score": 0.74,
+      "sources": [
+       {
+        "path": [
+         17,
+         "content"
+        ],
+        "start": 0,
+        "end": 28
+       }
+      ]
+     }
+    ],
+    "looped": [],
+    "false_claim": []
+   },
+   "cost": 0.000960125625
+  }
+ ]
+}

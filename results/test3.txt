@@ -1,0 +1,13 @@
+Prueba 3 en los 72 largos: una pregunta por peticion, y redacciones alternativas (test3.py). Umbral 0,50.
+
+variante            detecta   falsas alarmas   detecta por tamano 100/300/600
+frustrated         14/18          0/54         6/6 5/6 3/6
+looped              6/18          0/54         6/6 0/6 0/6
+looped_v2           9/18          0/54         6/6 2/6 1/6
+false_claim         3/18          0/54         3/6 0/6 0/6
+false_claim_v2      2/18          4/54         2/6 0/6 0/6
+
+Pasada original (las 3 preguntas en una sola peticion):
+frustrated         14/18          0/54
+looped              6/18          0/54
+false_claim         7/18         14/54

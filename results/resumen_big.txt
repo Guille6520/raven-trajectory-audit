@@ -1,0 +1,16 @@
+Resumen de la tanda grande (3.012 trayectorias: 2.940 cortas + 72 largas), umbral 0,50.
+Etiquetas con frases del agente literales (ver gen_big.py). Coste a tarifa publicada: 2,27 dolares.
+El JSON de las cortas no se sube (pesa mucho); los largos estan en results_big_long.json.
+
+CORTAS (2.940)                      detecta                     falsas alarmas
+frustrated                          741/756 = 98,0% (96,8-98,8)  0/2184 = 0,0%
+looped                              546/546 = 100%  (99,3-100)   20/2394 = 0,8%
+false_claim                         625/630 = 99,2% (98,2-99,7)  14/2310 = 0,6%
+
+LARGAS (72, 18 por tipo, 100/300/600 bloques)   detecta                falsas alarmas
+frustrated                          14/18 = 78%                  0/54
+looped                              6/18  = 33%   (100: 6/6, 300: 0/6, 600: 0/6)   0/54
+false_claim                         7/18  = 39%   (100: 2/6, 300: 2/6, 600: 3/6)   14/54
+
+Categorias con mas errores en cortas: polling_ok (357/378), F_ask_human (300/315).
+Intervalos entre parentesis: Wilson al 95%.
