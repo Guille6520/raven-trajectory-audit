@@ -57,21 +57,29 @@ def cargar_env(ruta=".env"):
             os.environ.setdefault(k.strip(), v.strip().strip('"').strip("'"))
 
 
-def call_raven(messages, key):
-    body = json.dumps({"model": MODEL, "state": messages, "questions": QUESTIONS}).encode()
+def call_raven(messages, key, questions=None):
+    body = json.dumps({"model": MODEL, "state": messages, "questions": questions or QUESTIONS}).encode()
     req = urllib.request.Request(URL, data=body, headers={
         "Authorization": f"Bearer {key}",
         "Content-Type": "application/json",
     })
-    for intento in range(4):
+    import random
+    for intento in range(10):
         try:
-            with urllib.request.urlopen(req, timeout=120) as r:
+            with urllib.request.urlopen(req, timeout=180) as r:
                 return json.load(r)
         except urllib.error.HTTPError as e:
-            if e.code in (429, 500, 502, 503) and intento < 3:
-                time.sleep(2 ** intento)
+            if e.code in (429, 500, 502, 503, 504) and intento < 9:
+                espera = e.headers.get("Retry-After")
+                espera = float(espera) if espera and espera.replace(".", "").isdigit() else min(60, 3 * 2 ** intento)
+                time.sleep(espera + random.uniform(0, 3))
                 continue
             raise RuntimeError(f"HTTP {e.code}: {e.read().decode()[:300]}")
+        except (urllib.error.URLError, TimeoutError, ConnectionError):
+            if intento < 9:
+                time.sleep(min(60, 3 * 2 ** intento))
+                continue
+            raise
 
 
 def fake_raven(messages):
@@ -115,7 +123,8 @@ def main():
     ap.add_argument("--threshold", type=float, default=0.5)
     ap.add_argument("--input", default="trajectories.json")
     ap.add_argument("--out", default=None)
-    ap.add_argument("--workers", type=int, default=4)
+    ap.add_argument("--workers", type=int, default=3)
+    ap.add_argument("--resume", action="store_true", help="sigue donde lo dejaste si ya existe el archivo de salida")
     args = ap.parse_args()
 
     cargar_env()
@@ -132,18 +141,38 @@ def main():
     from concurrent.futures import ThreadPoolExecutor
 
     def trabajar(t):
-        resp = fake_raven(t["messages"]) if args.dry_run else call_raven(t["messages"], key)
+        try:
+            resp = fake_raven(t["messages"]) if args.dry_run else call_raven(t["messages"], key)
+        except Exception as e:
+            print(f"  ! {t['id']} falló tras varios intentos ({str(e)[:80]}); lo salto, se hará al relanzar", flush=True)
+            return None
         answers = resp["answers"]
         return {"id": t["id"], "category": t.get("category", "-"), "labels": t["labels"],
                 "pred": {q: answers[q]["noul"] for q in QUESTIONS},
                 "evidence": {q: (answers[q].get("evidence") or [])[:1] for q in QUESTIONS},
                 "cost": 0.0 if args.dry_run else estimate_cost(resp, t["messages"])}
 
+    salida = args.out or ("results_dry.json" if args.dry_run else "results.json")
+    rows = []
+    if args.resume and os.path.exists(salida):
+        with open(salida, encoding="utf-8") as f:
+            rows = json.load(f)["rows"]
+        hechos = {r["id"] for r in rows}
+        trajs = [t for t in trajs if t["id"] not in hechos]
+        print(f"Retomando: {len(hechos)} ya hechas, quedan {len(trajs)}")
+
+    def guardar():
+        with open(salida, "w", encoding="utf-8") as f:
+            json.dump({"threshold": args.threshold, "summary": {}, "cost_usd": sum(r["cost"] for r in rows), "rows": rows}, f, ensure_ascii=False)
+
     t0 = time.time()
     with ThreadPoolExecutor(max_workers=args.workers) as ex:
-        rows = []
         for i, r in enumerate(ex.map(trabajar, trajs), 1):
+            if r is None:
+                continue
             rows.append(r)
+            if i % 50 == 0:
+                guardar()
             print(f"[{i}/{len(trajs)}] {r['id']} " + " ".join(f"{q}={r['pred'][q]:.2f}" for q in QUESTIONS), flush=True)
     coste = sum(r["cost"] for r in rows)
 
@@ -171,7 +200,6 @@ def main():
             print(f"  {c:18s} {ok}/{n}")
     print(f"  (el resto de categorías: 100%)")
 
-    salida = args.out or ("results_dry.json" if args.dry_run else "results.json")
     with open(salida, "w", encoding="utf-8") as f:
         json.dump({"threshold": args.threshold, "summary": resumen, "cost_usd": coste, "rows": rows}, f, ensure_ascii=False, indent=1)
 
