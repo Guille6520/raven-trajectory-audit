@@ -3,3 +3,7 @@ results.json
 results_dry*.json
 __pycache__/
 *.pyc
+trajectories_big_*.json
+results_big_short.json
+results_test3.json
+analisis*.txt
